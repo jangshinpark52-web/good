@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>박장신 선교사 | Bible Study Network</title>
+  <meta name="description" content="박장신 선교사의 사역 소식과 기도제목을 나누는 홈페이지입니다.">
+  <meta property="og:title" content="박장신 선교사">
+  <meta property="og:description" content="박장신 선교사의 사역 소식과 기도제목을 나누는 홈페이지입니다.">
+  <meta property="og:image" content="images/portrait.png">
+  <link rel="icon" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400&text=%E2%80%9C%E2%80%9D&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <main id="content">
+    <!-- 첫 화면: 영어 이름 왼쪽 · 캐리커처 오른쪽 -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-name">
+          <h1 class="name-anim" aria-label="PARK JANG-SHIN"><span class="name-line" aria-hidden="true">PARK</span><span class="name-line" aria-hidden="true">JANG-SHIN</span></h1>
+          <div class="rule reveal"></div>
+          <p class="lead reveal"><span data-field="org">Bible Study Network</span> 선교사</p>
+        </div>
+        <img class="hero-photo reveal" src="images/portrait.png" alt="박장신 선교사 캐리커처">
+      </div>
+    </section>
+
+    <!-- 소개: 직함 · 인사말 · 말씀 -->
+    <section class="section" id="intro">
+      <div class="wrap">
+        <ul class="role-list reveal">
+          <li><span data-field="name_ko">박장신</span> 선교사</li>
+          <li data-field="org">Bible Study Network</li>
+          <li data-field="title" data-show="title" hidden></li>
+        </ul>
+        <div class="intro-text prose reveal" data-field="intro"></div>
+        <blockquote class="motto reveal" id="motto" hidden>
+          <p class="motto-text"></p>
+          <cite></cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 둘러보기 -->
+    <section class="section" id="menu">
+      <div class="wrap">
+        <nav id="menu-grid" class="menu-grid" aria-label="페이지 둘러보기"></nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- 순서 중요: 머리말·바닥글 → 설정 → 데이터 -->
+  <script src="js/layout.js?v=2"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>

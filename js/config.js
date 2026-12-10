@@ -1,0 +1,28 @@
+/*
+ * 홈페이지 설정 파일
+ * ---------------------------------------------------------------
+ * 이 파일에서 아래 세 가지만 바꾸면 됩니다. (자세한 방법은 인수인계.md 참고)
+ *
+ * 1) SHEET_ID        : 구글 시트(DB) 주소 가운데의 긴 ID
+ *    예) https://docs.google.com/spreadsheets/d/【여기】/edit
+ *    비워 두면 website/data 폴더의 CSV 파일을 대신 읽습니다.
+ *
+ * 2) NEWS_FOLDER_ID  : 기도편지·소식 PDF를 모아 둔 구글 드라이브 폴더 ID
+ * 3) PHOTO_FOLDER_ID : 사역 사진을 모아 둔 구글 드라이브 폴더 ID
+ *    예) https://drive.google.com/drive/folders/【여기】
+ *    비워 두면 "전체 보기" 링크가 나타나지 않습니다.
+ */
+window.SITE_CONFIG = {
+  SHEET_ID: "",
+  NEWS_FOLDER_ID: "",
+  PHOTO_FOLDER_ID: "",
+
+  // 시트 탭 이름 (구글 시트의 탭 이름과 똑같아야 합니다)
+  TABS: {
+    info: "기본정보",
+    ministry: "사역",
+    news: "소식",
+    prayer: "기도제목",
+    photos: "사진"
+  }
+};
