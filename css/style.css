@@ -61,27 +61,28 @@ button, input, select, textarea { font-family: inherit; }
 
 /* ===== 첫 화면: 영어 이름(왼쪽) · 캐리커처(오른쪽) ===== */
 .hero {
-  position: relative; padding: 38px 0 0;
+  position: relative; padding: 15px 0 12px; /* 위 여백 38px에서 60% 줄임 */
   background: radial-gradient(ellipse 60% 55% at 50% 0%, var(--accent-soft), transparent 70%);
 }
 .hero-grid { max-width: 1120px; display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 10px; align-items: end; }
-.hero-name { display: flex; flex-direction: column; align-items: center; padding-bottom: 26px; }
+.hero-name { display: flex; flex-direction: column; align-items: center; } /* 문구 아래끝 = 그림 아래끝 */
 .hero h1, .hero .hero-title {
   margin: 0; text-align: right; font-weight: 700; white-space: nowrap;
   font-size: min(3.85rem, 5.5vw); letter-spacing: .06em; margin-right: -.06em; line-height: 1.12;
 }
 .name-line { display: block; }
 .rule { width: min(96px, 8.57vw); height: 2px; margin: min(22px, 1.96vw) auto min(18px, 1.6vw); background: var(--gold); border-radius: 2px; }
-.lead { margin: 0; color: var(--muted); text-align: center; line-height: 1.5; font-size: clamp(12px, 1.6vw, 1.12rem); }
-.hero-photo { display: block; width: auto; height: min(400px, 35.7vw); mix-blend-mode: multiply; }
+.lead { margin: 0; color: var(--muted); text-align: center; line-height: 1.2; font-size: clamp(12px, 1.6vw, 1.12rem); }
+.hero-photo { --ph: min(400px, 35.7vw); display: block; width: auto; height: var(--ph); mix-blend-mode: multiply; }
+/* 그림 파일 위쪽의 빈 공간(높이의 약 11%)도 60% 줄임: 그림을 그만큼 위로 올림 */
+.hero-photo { margin-top: calc(var(--ph) * -0.068); }
 
 /* 하위 페이지: 첫 화면을 홈의 절반 크기로 */
-.hero-small { padding-top: 22px; }
+.hero-small { padding-top: 9px; }
 .hero-small .hero-title { font-size: min(1.93rem, 3.4vw); }
 .hero-small .rule { width: min(48px, 5vw); margin: 10px auto 8px; }
 .hero-small .lead { font-size: clamp(11px, 1.3vw, .9rem); }
-.hero-small .hero-name { padding-bottom: 16px; }
-.hero-small .hero-photo { height: min(200px, 24vw); }
+.hero-small .hero-photo { --ph: min(200px, 24vw); }
 
 /* 영어 이름: 두 줄이 차례로 떠올랐다가, 잠시 머문 뒤 사라지기를 7초마다 되풀이 */
 .js .name-anim .name-line { opacity: 0; will-change: opacity, transform, filter; }
@@ -276,13 +277,12 @@ dialog#viewer[open] { display: flex; flex-direction: column; }
   .wrap { padding: 0 16px; }
   .site-header .logo { display: none; }   /* 폰: 이름 숨기고 메뉴만 */
   .site-header .wrap { height: 45px; justify-content: center; }
-  .site-header nav a { padding: 4px 8px; font-size: .88rem; }
-  .hero { padding-top: 22px; }
+  .site-header nav a { padding: 4px 6px; font-size: .84rem; }
+  .hero { padding-top: 9px; }
   .hero h1 { font-size: 8vw; }
-  .hero-photo { height: 46vw; }
-  .hero-name { padding-bottom: 14px; }
+  .hero-photo { --ph: 46vw; }
   .hero-small .hero-title { font-size: 5.2vw; }
-  .hero-small .hero-photo { height: 28vw; }
+  .hero-small .hero-photo { --ph: 28vw; }
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-no { font-size: 5rem; right: 12px; }
   .page-title h1 { font-size: 1.7rem; }
