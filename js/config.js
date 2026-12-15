@@ -13,7 +13,7 @@
  *    비워 두면 "전체 보기" 링크가 나타나지 않습니다.
  */
 window.SITE_CONFIG = {
-  SHEET_ID: "",
+  SHEET_ID: "1A3RmlZkEkVN_GzpuavouOkofLgHDCrc2tMX-6tmYUo4",
   NEWS_FOLDER_ID: "",
   PHOTO_FOLDER_ID: "",
 
