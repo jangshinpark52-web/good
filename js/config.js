@@ -14,8 +14,8 @@
  */
 window.SITE_CONFIG = {
   SHEET_ID: "1A3RmlZkEkVN_GzpuavouOkofLgHDCrc2tMX-6tmYUo4",
-  NEWS_FOLDER_ID: "",
-  PHOTO_FOLDER_ID: "",
+  NEWS_FOLDER_ID: "1YWFATPgSoGBRLMRSLgdAO-VJiciuOHwx",
+  PHOTO_FOLDER_ID: "1HJtwaUK7XaevG7fdz2EMmKVofAk0Y1jl",
 
   // 시트 탭 이름 (구글 시트의 탭 이름과 똑같아야 합니다)
   TABS: {
