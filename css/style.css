@@ -203,12 +203,28 @@ button.post-inner { cursor: pointer; }
 .post-card.has-link:hover .post-arrow { transform: translateX(4px); }
 .folder-link { display: inline-block; margin: 8px 0 0; color: var(--tone); font-weight: 600; font-size: .92rem; }
 
-/* 기도제목 */
-.prayer-list { list-style: none; padding: 6px 18px; }
-.prayer-list li { display: flex; gap: 14px; padding: 10px 0; font-size: 1.08rem; }
-.prayer-list li + li { border-top: 1px solid var(--tone-line); }
-.prayer-no { flex-shrink: 0; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
-.prayer-list .empty { padding: 10px 0; }
+/* 기도편지: 편지 본문을 그대로 (줄바꿈·빈 줄 유지) */
+.letter-list { display: grid; gap: 12px; margin: 0 0 8px; }
+.letter {
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 28px rgba(42, 38, 34, .06);
+}
+.letter-head {
+  display: flex; align-items: baseline; gap: 16px; padding: 16px 24px;
+  cursor: pointer; list-style: none;
+}
+.letter-head::-webkit-details-marker { display: none; }
+.letter-head::after { content: "펼치기 ▾"; margin-left: auto; flex-shrink: 0; color: var(--tone); font-size: .85rem; font-weight: 600; }
+.letter[open] .letter-head::after { content: "접기 ▴"; }
+.letter[open] .letter-head { border-bottom: 1px solid var(--tone-line); }
+.letter-date { flex-shrink: 0; color: var(--tone); font-size: .85rem; font-weight: 600; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.letter-title { font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+.letter-body {
+  padding: 24px 28px 30px;
+  white-space: pre-line; overflow-wrap: anywhere;
+  font-size: 1.06rem; line-height: 1.95; color: var(--text);
+}
 .note { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
 .note a { color: var(--tone); font-weight: 600; }
 
@@ -278,6 +294,10 @@ dialog#viewer[open] { display: flex; flex-direction: column; }
   .site-header .logo { display: none; }   /* 폰: 이름 숨기고 메뉴만 */
   .site-header .wrap { height: 45px; justify-content: center; }
   .site-header nav a { padding: 4px 6px; font-size: .84rem; }
+  .letter-head { flex-wrap: wrap; gap: 2px 12px; padding: 14px 18px; }
+  .letter-title { flex-basis: 100%; order: 2; }
+  .letter-head::after { order: 1; }
+  .letter-body { padding: 18px 18px 24px; font-size: 1rem; line-height: 1.9; }
   .hero { padding-top: 9px; }
   .hero h1 { font-size: 8vw; }
   .hero-photo { --ph: 46vw; }
