@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
     info: "기본정보",
     ministry: "사역",
     news: "소식",
-    prayer: "기도제목",
+    prayer: "기도편지",
     photos: "사진"
   }
 };

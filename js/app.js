@@ -171,15 +171,20 @@
     if (link && fid) { link.href = driveFolder(fid); link.hidden = false; }
   }
 
+  // 기도편지: 최신 편지는 펼쳐서, 지난 편지는 접어서 (제목을 누르면 펼쳐짐)
   function renderPrayer(rows) {
     const list = $("prayer-list");
     list.replaceChildren();
-    limit(list, rows.filter(isPublic).sort(byOrder)).forEach((r, i) => {
-      const li = el("li");
-      li.append(el("span", "prayer-no", String(i + 1).padStart(2, "0")), el("span", null, r["내용"]));
-      list.append(li);
+    limit(list, rows.filter(isPublic).filter(r => r["본문"] || r["내용"]).sort(byDateDesc)).forEach((r, i) => {
+      const letter = el("details", "letter reveal in");
+      letter.open = i === 0;
+      const head = el("summary", "letter-head");
+      if (r["날짜"]) head.append(el("time", "letter-date", r["날짜"]));
+      head.append(el("span", "letter-title", r["제목"] || "기도편지"));
+      letter.append(head, el("div", "letter-body", r["본문"] || r["내용"]));
+      list.append(letter);
     });
-    if (!list.children.length) list.append(el("li", "empty", "준비 중입니다."));
+    if (!list.children.length) list.append(el("p", "empty", "아직 올라온 기도편지가 없습니다."));
   }
 
   function renderPhotos(rows) {

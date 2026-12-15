@@ -6,8 +6,8 @@
   const PAGES = [
     { href: "about.html",    en: "About",    ko: "소개",      desc: "인사말과 걸어온 길",          tone: "#c97b6e" },
     { href: "ministry.html", en: "Ministry", ko: "사역",      desc: "지금 섬기고 있는 일들",        tone: "#c08a43" },
-    { href: "news.html",     en: "News",     ko: "선교 소식", desc: "선교지 소식과 기도편지",       tone: "#6f9e66" },
-    { href: "prayer.html",   en: "Prayer",   ko: "기도제목",  desc: "함께 기도해 주세요",           tone: "#4f9b8f" },
+    { href: "news.html",     en: "News",     ko: "선교 소식", desc: "선교지 소식과 자료",           tone: "#6f9e66" },
+    { href: "prayer.html",   en: "Letters",  ko: "기도편지",  desc: "선교지에서 보내는 편지",       tone: "#4f9b8f" },
     { href: "gallery.html",  en: "Gallery",  ko: "사진",      desc: "사역의 현장",                  tone: "#5b8cc0" },
     { href: "contact.html",  en: "Contact",  ko: "후원·연락", desc: "기도와 후원으로 함께하기",     tone: "#b06c9f" }
   ];
