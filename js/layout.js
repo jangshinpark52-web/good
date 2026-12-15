@@ -27,7 +27,7 @@
 
   // ---------- 머리말 ----------
   const links = PAGES.map(p =>
-    `<a href="${p.href}"${p.href === here ? ' aria-current="page"' : ""}>${p.ko}</a>`
+    `<a href="${p.href}"${p.href === here ? ' aria-current="page"' : ""} title="${p.ko}">${p.en}</a>`
   ).join("");
   body.insertAdjacentHTML("afterbegin", `
   <a class="skip" href="#content">본문으로 건너뛰기</a>
@@ -51,7 +51,7 @@
           <div class="rule"></div>
           <p class="lead"><span data-field="org">Bible Study Network</span> 선교사</p>
         </div>
-        <img class="hero-photo" src="images/portrait.png" alt="박장신 선교사 캐리커처">
+        <img class="hero-photo" src="images/hero.webp" alt="박장신 선교사 수채화 그림">
       </div>
     </section>`);
 
