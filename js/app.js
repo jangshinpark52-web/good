@@ -228,7 +228,7 @@
     box.replaceChildren();
     if (!fid) { box.append(el("p", "empty", "책 자료를 준비 중입니다.")); return; }
     const frame = el("iframe", "gallery-embed books-embed");
-    frame.src = "https://drive.google.com/embeddedfolderview?id=" + fid + "#list";
+    frame.src = "https://drive.google.com/embeddedfolderview?id=" + fid + "#grid";
     frame.title = "책·원고 폴더";
     box.append(frame);
     const link = $("books-folder-link");
