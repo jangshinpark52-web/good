@@ -121,6 +121,7 @@ button, input, select, textarea { font-family: inherit; }
 
 #menu { padding: 15px 0 8px; }
 .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.menu-grid .menu-card:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 .menu-card {
   position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 15px;
   border-radius: 14px; color: var(--text); overflow: hidden;
@@ -235,6 +236,7 @@ button.post-inner { cursor: pointer; }
 .gallery figure:hover img { transform: scale(1.03); }
 .gallery figcaption { padding: 6px 12px 8px; font-size: .85rem; color: var(--muted); }
 .gallery > .empty { grid-column: 1 / -1; }
+.books-embed { height: 480px; }
 .gallery-embed { width: 100%; height: 560px; border: 0; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
 
 /* 후원 · 연락 */
@@ -304,6 +306,8 @@ dialog#viewer[open] { display: flex; flex-direction: column; }
   .hero-small .hero-title { font-size: 5.2vw; }
   .hero-small .hero-photo { --ph: 28vw; }
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu-grid .menu-card:last-child:nth-child(3n+1) { grid-column: auto; }
+  .menu-grid .menu-card:last-child:nth-child(2n+1) { grid-column: 1 / -1; }
   .page-no { font-size: 5rem; right: 12px; }
   .page-title h1 { font-size: 1.7rem; }
   .about { grid-template-columns: 1fr; justify-items: center; text-align: center; }
