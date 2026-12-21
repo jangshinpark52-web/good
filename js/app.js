@@ -221,6 +221,20 @@
     if (link && fid) { link.href = driveFolder(fid); link.hidden = false; }
   }
 
+  // 책: Books 폴더의 파일 목록을 그대로 보여 줌 (파일을 누르면 새 창에서 열림)
+  function renderBooks() {
+    const box = $("books-list");
+    const fid = driveId(cfg.BOOKS_FOLDER_ID);
+    box.replaceChildren();
+    if (!fid) { box.append(el("p", "empty", "책 자료를 준비 중입니다.")); return; }
+    const frame = el("iframe", "gallery-embed books-embed");
+    frame.src = "https://drive.google.com/embeddedfolderview?id=" + fid + "#list";
+    frame.title = "책·원고 폴더";
+    box.append(frame);
+    const link = $("books-folder-link");
+    if (link) { link.href = driveFolder(fid); link.hidden = false; }
+  }
+
   // ---------- 자료 보기 창 ----------
   const viewer = $("viewer");
   const frame = $("viewer-frame");
@@ -250,6 +264,7 @@
   if ($("news-list")) jobs.push(["news", renderNews]);
   if ($("prayer-list")) jobs.push(["prayer", renderPrayer]);
   if ($("gallery-list")) jobs.push(["photos", renderPhotos]);
+  if ($("books-list")) renderBooks();
 
   jobs.forEach(([key, render]) => loadTab(key).then(render));
 })();

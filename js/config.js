@@ -9,6 +9,7 @@
  *
  * 2) NEWS_FOLDER_ID  : 기도편지·소식 PDF를 모아 둔 구글 드라이브 폴더 ID
  * 3) PHOTO_FOLDER_ID : 사역 사진을 모아 둔 구글 드라이브 폴더 ID
+ * 4) BOOKS_FOLDER_ID : 책·원고 파일을 모아 둔 구글 드라이브 폴더 ID
  *    예) https://drive.google.com/drive/folders/【여기】
  *    비워 두면 "전체 보기" 링크가 나타나지 않습니다.
  */
@@ -16,6 +17,7 @@ window.SITE_CONFIG = {
   SHEET_ID: "1A3RmlZkEkVN_GzpuavouOkofLgHDCrc2tMX-6tmYUo4",
   NEWS_FOLDER_ID: "1YWFATPgSoGBRLMRSLgdAO-VJiciuOHwx",
   PHOTO_FOLDER_ID: "1HJtwaUK7XaevG7fdz2EMmKVofAk0Y1jl",
+  BOOKS_FOLDER_ID: "1sN1bg3_CW0tNEtvLGd_pWVtyhL7ttFHx",
 
   // 시트 탭 이름 (구글 시트의 탭 이름과 똑같아야 합니다)
   TABS: {
