@@ -88,13 +88,35 @@
   };
 
   // ---------- 화면 채우기 ----------
+  // 인사말 자동 문단: 칸 안에 줄바꿈이 없을 때만, 성경 인용 "…"(책 장:절)을 따로 한 줄로 세움.
+  // 인용 앞이 한 문장뿐이면 그 문장과 붙여 두고(소개 문장 + 인용), 아니면 빈 줄로 문단을 나눔.
+  function formatIntro(text) {
+    const t = String(text || "").trim();
+    if (!t || /\n/.test(t)) return t;
+    const verse = /["“][^"”]+["”]\s*\([^()]*\d+\s*:\s*\d+[^()]*\)/g;
+    const parts = [];
+    let last = 0, m;
+    while ((m = verse.exec(t))) {
+      const before = t.slice(last, m.index).trim();
+      if (before) {
+        const sentences = before.split(/(?<=[.!?。])\s+/).filter(Boolean).length;
+        parts.push({ text: before, joinNext: sentences <= 1 });
+      }
+      parts.push({ text: m[0].trim() });
+      last = verse.lastIndex;
+    }
+    const rest = t.slice(last).trim();
+    if (rest) parts.push({ text: rest });
+    return parts.map((p, i) => p.text + (i === parts.length - 1 ? "" : p.joinNext ? "\n" : "\n\n")).join("");
+  }
+
   function renderInfo(rows) {
     const info = {};
     rows.forEach(r => { if (r["항목"]) info[r["항목"]] = r["값"] || ""; });
 
     document.querySelectorAll("[data-field]").forEach(node => {
       const key = node.dataset.field;
-      if (key in info) node.textContent = info[key];
+      if (key in info) node.textContent = key === "intro" ? formatIntro(info[key]) : info[key];
     });
     // 링크: data-href 앞붙임 + 값 (예: mailto: + 이메일)
     document.querySelectorAll("[data-field-href]").forEach(node => {
