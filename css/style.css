@@ -174,10 +174,10 @@ body:not([data-page="home"]) { --tone-bg: color-mix(in srgb, var(--tone) 11%, va
 .about-title { margin: 4px 0 12px; font-size: 1.45rem; }
 .about-body .prose { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
 .signature { margin: 14px 0 0; text-align: right; color: var(--tone); font-weight: 600; }
-.bio-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.bio-list li { display: grid; grid-template-columns: 90px 1fr; gap: 12px; }
+.bio-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
+.bio-list li { display: contents; }
 .bio-year { color: var(--tone); font-weight: 600; font-variant-numeric: tabular-nums; }
-.bio-list .bio-note { display: block; color: var(--muted); font-size: .92rem; }
+.bio-list .bio-note { display: block; grid-column: 1 / -1; color: var(--muted); font-size: .92rem; }
 
 /* 사역 카드: 위쪽에 페이지 색 띠 */
 .card-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -317,6 +317,6 @@ dialog#viewer[open] { display: flex; flex-direction: column; }
   .post-inner { flex-wrap: wrap; gap: 4px 12px; }
   .post-body { flex-basis: 100%; order: 2; }
   .post-arrow { order: 3; }
-  .bio-list li { grid-template-columns: 70px 1fr; }
+  .bio-list { gap: 6px 12px; }
   .pager-link { padding: 8px 14px; }
 }
