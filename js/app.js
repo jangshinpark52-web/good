@@ -117,17 +117,27 @@
       motto.hidden = false;
     }
 
-    // 약력: 한 줄에 하나씩, 앞의 연도와 내용을 나눔
+    // 약력(걸어온 길): bio 칸의 줄들 + 항목 이름이 빈 줄들을 모아 연도순으로 보여 줌
     const bio = $("bio-list");
-    if (bio && info.bio) {
+    const bioLines = (info.bio || "").split(/\n/)
+      .concat(rows.filter(r => !String(r["항목"] || "").trim()).map(r => r["값"] || ""))
+      .map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+    const yearOf = l => { const y = l.match(/(1[89]|20)\d{2}/); return y ? +y[0] : 9999; };
+    bioLines.sort((a, b) => yearOf(a) - yearOf(b));
+    if (bio && bioLines.length) {
       bio.replaceChildren();
-      info.bio.split(/\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
-        const m = line.match(/^(\d{4}년?|현재|\S+년)\s+(.+)$/);
-        const li = el("li", m ? null : "bio-note");
-        if (m) li.append(el("span", "bio-year", m[1]), el("span", null, m[2]));
+      bioLines.forEach(line => {
+        // "1985 내용" 또는 "내용(1985)" 형식에서 연도와 내용을 나눔
+        const front = line.match(/^(\d{4}년?|현재|\S+년)\s+(.+)$/);
+        const back = line.match(/^(.+?)\s*\(([^()]*\d{4}[^()]*)\)$/);
+        const li = el("li", front || back ? null : "bio-note");
+        if (front) li.append(el("span", "bio-year", front[1]), el("span", null, front[2]));
+        else if (back) li.append(el("span", "bio-year", back[2].trim()), el("span", null, back[1].trim()));
         else li.textContent = line;
         bio.append(li);
       });
+      const panel = bio.closest("[data-show]");
+      if (panel) panel.hidden = false;
     }
   }
 
