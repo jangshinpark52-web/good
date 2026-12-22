@@ -187,6 +187,7 @@
       const card = el("li", "card reveal in");
       const inner = el("div", "card-inner");
       inner.append(el("span", "card-meta", String(i + 1).padStart(2, "0")), el("h3", "card-title", r["제목"]));
+      if (r["표어"]) inner.append(el("p", "card-tagline", r["표어"]));
       if (r["설명"]) inner.append(el("p", "card-text", r["설명"]));
       card.append(inner);
       box.append(card);
