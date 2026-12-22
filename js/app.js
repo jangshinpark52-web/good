@@ -166,6 +166,15 @@
         else li.textContent = line;
         bio.append(li);
       });
+      // 접기·펴기 안내 글자 바꾸기
+      const fold = bio.closest("details");
+      const hint = fold && fold.querySelector(".bio-hint");
+      if (fold && hint && !fold.dataset.bound) {
+        fold.dataset.bound = "1";
+        const sync = () => { hint.textContent = fold.open ? "접기" : `펼치기 (${bio.children.length})`; };
+        fold.addEventListener("toggle", sync);
+        sync();
+      } else if (hint) hint.textContent = fold.open ? "접기" : `펼치기 (${bio.children.length})`;
       const panel = bio.closest("[data-show]");
       if (panel) panel.hidden = false;
     }
