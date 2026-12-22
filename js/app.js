@@ -185,6 +185,16 @@
     box.replaceChildren();
     limit(box, rows.filter(isPublic).sort(byOrder)).forEach((r, i) => {
       const card = el("li", "card reveal in");
+      const pic = (r["사진"] || "").trim();
+      if (pic) {
+        // 드라이브 링크면 드라이브 이미지로, 아니면 주소 그대로
+        const img = el("img", "card-photo");
+        img.loading = "lazy";
+        img.src = driveId(pic) && !/^https?:\/\/(?!drive|docs)/.test(pic) ? driveImage(driveId(pic), 900) : pic;
+        img.alt = r["제목"] || "사역 사진";
+        img.onerror = () => img.remove();
+        card.append(img);
+      }
       const inner = el("div", "card-inner");
       inner.append(el("span", "card-meta", String(i + 1).padStart(2, "0")), el("h3", "card-title", r["제목"]));
       if (r["표어"]) inner.append(el("p", "card-tagline", r["표어"]));
