@@ -122,8 +122,12 @@
     const bioLines = (info.bio || "").split(/\n/)
       .concat(rows.filter(r => !String(r["항목"] || "").trim()).map(r => r["값"] || ""))
       .map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
-    const yearOf = l => { const y = l.match(/(1[89]|20)\d{2}/); return y ? +y[0] : 9999; };
-    bioLines.sort((a, b) => yearOf(a) - yearOf(b));
+    // 시작 연도순, 같으면 먼저 끝난 것부터
+    const years = l => (l.match(/(?:1[89]|20)\d{2}/g) || ["9999"]).map(Number);
+    bioLines.sort((a, b) => {
+      const [as, ae = as] = years(a), [bs, be = bs] = years(b);
+      return as - bs || ae - be;
+    });
     if (bio && bioLines.length) {
       bio.replaceChildren();
       bioLines.forEach(line => {
@@ -132,7 +136,11 @@
         const back = line.match(/^(.+?)\s*\(([^()]*\d{4}[^()]*)\)$/);
         const li = el("li", front || back ? null : "bio-note");
         if (front) li.append(el("span", "bio-year", front[1]), el("span", null, front[2]));
-        else if (back) li.append(el("span", "bio-year", back[2].trim()), el("span", null, back[1].trim()));
+        else if (back) {
+          // 날짜 띄어쓰기 맞춤: 2012. 4.15 → 2012. 4. 15
+          const when = back[2].trim().replace(/\.\s*(?=\d)/g, ". ");
+          li.append(el("span", "bio-year", when), el("span", null, back[1].trim()));
+        }
         else li.textContent = line;
         bio.append(li);
       });
