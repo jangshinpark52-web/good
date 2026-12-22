@@ -116,7 +116,18 @@
 
     document.querySelectorAll("[data-field]").forEach(node => {
       const key = node.dataset.field;
-      if (key in info) node.textContent = key === "intro" ? formatIntro(info[key]) : info[key];
+      if (!(key in info)) return;
+      if (key !== "intro") { node.textContent = info[key]; return; }
+      // 인사말: 성경 본문("…"(책 장:절))은 조금 진하게
+      const text = formatIntro(info[key]);
+      const verse = /["“][^"”]+["”]\s*\([^()]*\d+\s*:\s*\d+[^()]*\)/g;
+      node.textContent = "";
+      let last = 0, m;
+      while ((m = verse.exec(text))) {
+        node.append(text.slice(last, m.index), el("span", "verse", m[0]));
+        last = m.index + m[0].length;
+      }
+      node.append(text.slice(last));
     });
     // 링크: data-href 앞붙임 + 값 (예: mailto: + 이메일)
     document.querySelectorAll("[data-field-href]").forEach(node => {
