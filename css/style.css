@@ -174,6 +174,16 @@ body:not([data-page="home"]) { --tone-bg: color-mix(in srgb, var(--tone) 11%, va
 .about-title { margin: 4px 0 12px; font-size: 1.45rem; }
 .about-body .prose { color: color-mix(in srgb, var(--text) 86%, var(--bg)); }
 .signature { margin: 14px 0 0; text-align: right; color: var(--tone); font-weight: 600; }
+/* 걸어온 길: 제목을 눌러 접고 펴기 */
+.bio-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; user-select: none; }
+.bio-fold > summary::-webkit-details-marker { display: none; }
+.bio-fold:not([open]) > summary { margin-bottom: 0; padding-bottom: 0; border-bottom-color: transparent; }
+.bio-toggle h2 { margin: 0; font-size: inherit; color: inherit; }
+.bio-hint { margin-left: auto; font-size: .85rem; font-weight: 500; color: var(--muted); }
+.bio-hint::after { content: "▾"; display: inline-block; margin-left: 6px; transition: transform .2s; }
+.bio-fold[open] .bio-hint::after { transform: rotate(180deg); }
+.bio-fold > summary:hover .bio-hint { color: var(--tone); }
+.bio-fold > summary:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; border-radius: 4px; }
 .bio-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; }
 .bio-list li { display: contents; }
 .bio-year { color: var(--tone); font-weight: 600; font-variant-numeric: tabular-nums; }
