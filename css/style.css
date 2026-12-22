@@ -198,6 +198,7 @@ body:not([data-page="home"]) { --tone-bg: color-mix(in srgb, var(--tone) 11%, va
 .card-meta { color: var(--tone); font-size: .85rem; font-weight: 600; }
 .card-title { margin: 2px 0 0; font-size: 1.2rem; font-weight: 700; line-height: 1.5; }
 .card-text { margin: 6px 0 0; color: var(--muted); }
+.card-tagline { margin: 8px 0 0; padding: 6px 10px; border-left: 3px solid var(--tone); background: color-mix(in srgb, var(--tone) 8%, transparent); border-radius: 0 6px 6px 0; font-weight: 600; color: var(--text); line-height: 1.5; }
 
 /* 선교 소식 */
 .post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
