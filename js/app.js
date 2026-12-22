@@ -230,6 +230,13 @@
       const body = el("span", "post-body");
       body.append(el("span", "post-title", r["제목"]));
       if (r["요약"]) body.append(el("span", "post-sum", r["요약"]));
+      const pic = (r["사진"] || "").trim();
+      if (pic) {
+        const img = el("img", "post-photo"); img.loading = "lazy";
+        img.src = driveId(pic) && !/^https?:\/\/(?!drive|docs)/.test(pic) ? driveImage(driveId(pic), 1200) : pic;
+        img.alt = r["제목"] || "소식 사진"; img.onerror = () => img.remove();
+        body.append(img);
+      }
       inner.append(el("time", "post-date", r["날짜"]), body);
       if (id) inner.append(el("span", "post-arrow", "읽기 →"));
       li.append(inner);
