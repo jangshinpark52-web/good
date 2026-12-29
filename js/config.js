@@ -17,7 +17,8 @@ window.SITE_CONFIG = {
   SHEET_ID: "1A3RmlZkEkVN_GzpuavouOkofLgHDCrc2tMX-6tmYUo4",
   NEWS_FOLDER_ID: "1YWFATPgSoGBRLMRSLgdAO-VJiciuOHwx",
   PHOTO_FOLDER_ID: "1HJtwaUK7XaevG7fdz2EMmKVofAk0Y1jl",
-  BOOKS_FOLDER_ID: "1sN1bg3_CW0tNEtvLGd_pWVtyhL7ttFHx",
+  // 2026-12-29 홈페이지에서 책을 내림. 다시 올리려면 아래 따옴표 안에 1sN1bg3_CW0tNEtvLGd_pWVtyhL7ttFHx 를 넣으면 됩니다.
+  BOOKS_FOLDER_ID: "",
 
   // 시트 탭 이름 (구글 시트의 탭 이름과 똑같아야 합니다)
   TABS: {
