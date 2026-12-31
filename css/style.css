@@ -297,6 +297,19 @@ dialog#viewer[open] { display: flex; flex-direction: column; }
 /* ===== 나타나는 효과 ===== */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
+/* 책: 표지 + 소개 + 읽기 버튼 */
+.book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.book { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.book-cover { display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(42, 38, 34, .18); transition: transform .2s; }
+.book-cover:hover { transform: translateY(-3px); }
+.book-cover img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
+.book-title { margin: 0; font-size: 1.3rem; }
+.book-meta { margin: 4px 0 0; color: var(--tone); font-size: .88rem; font-weight: 600; }
+.book-text { margin: 10px 0 0; color: var(--muted); }
+.book-read { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px; background: var(--tone); color: #fff; font-weight: 600; font-size: .95rem; }
+.book-read:hover { filter: brightness(1.1); }
+.book-note { margin: 16px 0 0; color: var(--muted); font-size: .92rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .js .name-anim .name-line, .name-ready .name-anim .name-line { opacity: 1; transform: none; filter: none; animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
@@ -333,4 +346,5 @@ dialog#viewer[open] { display: flex; flex-direction: column; }
   .post-arrow { order: 3; }
   .bio-list { gap: 6px 12px; }
   .pager-link { padding: 8px 14px; }
+  .book { grid-template-columns: 110px 1fr; gap: 14px; padding: 14px; }
 }
